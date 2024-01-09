@@ -12,7 +12,7 @@ app_license = "MIT"
 
 # include js, css files in header of desk.html
 # app_include_css = "/assets/cheque/css/cheque.css"
-# app_include_js = "/assets/cheque/js/cheque.js"
+app_include_js = "/assets/cheque/js/cheque.js"
 
 # include js, css files in header of web template
 # web_include_css = "/assets/cheque/css/cheque.css"
@@ -29,7 +29,7 @@ app_license = "MIT"
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
-# doctype_js = {"doctype" : "public/js/doctype.js"}
+doctype_js = {"Payment Entry" : "public/js/payment_entry.js"}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
@@ -86,8 +86,8 @@ app_license = "MIT"
 # Name of the app being uninstalled is passed as an argument
 
 # before_app_uninstall = "cheque.utils.before_app_uninstall"
-# after_app_uninstall = "cheque.utils.after_app_uninstall"
-
+before_app_uninstall = "cheque.utils.before_app_uninstall"
+# app_include_icons ="public/icons/icons.svg"
 # Desk Notifications
 # ------------------
 # See frappe.core.notifications.get_notification_config
@@ -118,13 +118,13 @@ app_license = "MIT"
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-#	"*": {
-#		"on_update": "method",
-#		"on_cancel": "method",
-#		"on_trash": "method"
-#	}
-# }
+doc_events = {
+	"Payment Entry": {
+		"on_submit": "cheque.doctype_event.payment_entry.payment_entry_on_submit",
+		"on_cancel": "cheque.doctype_event.payment_entry.payment_entry_on_cancel",
+		# "on_trash": "method"
+	}
+}
 
 # Scheduled Tasks
 # ---------------
@@ -215,3 +215,33 @@ app_license = "MIT"
 # auth_hooks = [
 #	"cheque.auth.validate"
 # ]
+
+fixtures = [
+    {
+        "dt" : ("Custom Field"),
+        "filters" : [
+            [ "name" , "in" , (
+                # In Mode OF Payment Doctype
+                "Mode of Payment-custom_column_break_nxro1",
+                "Mode of Payment-custom_is_payable_cheque" ,
+                "Mode of Payment-custom_is_receivable_cheque",
+                "Mode of Payment-custom_section_break_vrd6k",
+                # Account
+                "Account-custom_swift_number" ,
+
+                # Payment Entry
+
+                "Payment Entry-custom_cheque_book" ,
+                "Payment Entry-custom_cheque_bank_account" ,
+
+                # Company 
+                "Company-custom_cheque_settings",
+                "Company-custom_payable_notes_account",
+                "Company-custom_column_break_waz2i",
+                "Company-custom_cheque_under_collection_account",
+                "Company-custom_column_break_8lxj0",
+                "Company-custom_receivable_notes_account",
+            )]
+        ]
+    }
+]
