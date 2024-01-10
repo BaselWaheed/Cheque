@@ -27,6 +27,9 @@ def get_next_value_or_start_value(active_book:list = []) -> int :
 
     if active_book :
 
+        # if len(active_book) > 1 :
+        #     active_book = active_book[0]
+        # else :
         active_book = dict(ChainMap(*active_book))
 
         if active_book.get("current") != None or active_book.get("name") != None :

@@ -77,7 +77,7 @@ doctype_js = {"Payment Entry" : "public/js/payment_entry.js"}
 # To set up dependencies/integrations with other apps
 # Name of the app being installed is passed as an argument
 
-# before_app_install = "cheque.utils.before_app_install"
+before_app_install = "cheque.utils.before_app_install"
 # after_app_install = "cheque.utils.after_app_install"
 
 # Integration Cleanup
@@ -241,7 +241,50 @@ fixtures = [
                 "Company-custom_cheque_under_collection_account",
                 "Company-custom_column_break_8lxj0",
                 "Company-custom_receivable_notes_account",
+
+                # Custom Field Workflow State
+                "Receivable Cheque-workflow_state" ,
+                "Payable Cheque-workflow_state",
             )]
         ]
-    }
+    },
+    # {
+    #     "dt" : "Workflow State",
+    #     "filters" : [
+    #         [ "name" , "in" , (
+    #             "Cheque Returned",
+    #             "Cheque Deposited" ,
+    #             "Cheque Received"
+    #             "Cheque Collected",
+    #             "Cheque Rejected",
+    #             "Cheque Issued",
+    #             "Cheque Cancelled"
+    #             "Cheque Deducted"
+
+    #         )]
+    #     ]
+    # },
+    # {
+    #     "dt" : "Workflow Action Master",
+    #     "filters" : [
+    #         [ "name" , "in" , (
+    #             "Return" ,
+    #             "Collect",
+    #             "Cancel",
+    #             "Deposit",
+    #             "Deducted",
+    #             "Reject",
+
+    #         )]
+    #     ]
+    # },
+    # {
+    #     "dt" : "Workflow",
+    #     "filters" : [
+    #         [ "name" , "in" , (
+    #             "Payable Cheque",
+    #             "Receivable Cheque",
+    #         )]
+    #     ]
+    # }
 ]

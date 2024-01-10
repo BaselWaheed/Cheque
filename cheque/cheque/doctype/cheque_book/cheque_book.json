@@ -1,6 +1,6 @@
 {
  "actions": [],
- "autoname": "format:{bank_account}-{bank_number}-{##}",
+ "autoname": "format:{bank_account}-{serial_start}",
  "creation": "2024-01-05 10:01:35.571998",
  "default_view": "List",
  "doctype": "DocType",
@@ -15,9 +15,9 @@
   "section_break_7uhip",
   "serial_start",
   "column_break_dov6e",
-  "serial_end",
+  "number_of_cheques",
   "column_break_bszkr",
-  "number_of_paper",
+  "serial_end",
   "section_break_gg4q3",
   "is_finished",
   "current",
@@ -38,12 +38,6 @@
    "label": "Bank Account",
    "options": "Account",
    "reqd": 1
-  },
-  {
-   "fieldname": "number_of_paper",
-   "fieldtype": "Int",
-   "label": "Number Of Paper",
-   "read_only": 1
   },
   {
    "fieldname": "amended_from",
@@ -80,7 +74,7 @@
    "fieldname": "serial_end",
    "fieldtype": "Int",
    "label": "Serial End",
-   "reqd": 1
+   "read_only": 1
   },
   {
    "fieldname": "column_break_bszkr",
@@ -110,16 +104,23 @@
    "fieldtype": "Section Break"
   },
   {
+   "allow_on_submit": 1,
    "fieldname": "current",
    "fieldtype": "Int",
    "hidden": 1,
    "label": "Current"
+  },
+  {
+   "fieldname": "number_of_cheques",
+   "fieldtype": "Int",
+   "label": "Number Of Cheques",
+   "reqd": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-01-05 15:13:52.377120",
+ "modified": "2024-01-10 23:20:57.848017",
  "modified_by": "Administrator",
  "module": "Cheque",
  "name": "Cheque Book",
@@ -127,6 +128,7 @@
  "owner": "Administrator",
  "permissions": [
   {
+   "cancel": 1,
    "create": 1,
    "delete": 1,
    "email": 1,
@@ -135,6 +137,33 @@
    "read": 1,
    "report": 1,
    "role": "System Manager",
+   "select": 1,
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
    "share": 1,
    "write": 1
   }

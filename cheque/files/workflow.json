@@ -1,0 +1,270 @@
+[
+    {
+        "docstatus": 0,
+        "doctype": "Workflow",
+        "document_type": "Payable Cheque",
+        "is_active": 1,
+        "modified": "2024-01-09 02:22:24.261735",
+        "name": "Payable Cheque",
+        "override_status": 0,
+        "send_email_alert": 0,
+        "states": [
+            {
+                "allow_edit": "All",
+                "avoid_status_override": 0,
+                "doc_status": "1",
+                "is_optional_state": 0,
+                "message": null,
+                "next_action_email_template": null,
+                "parent": "Payable Cheque",
+                "parentfield": "states",
+                "parenttype": "Workflow",
+                "state": "Cheque Issued",
+                "update_field": null,
+                "update_value": null
+            },
+            {
+                "allow_edit": "All",
+                "avoid_status_override": 0,
+                "doc_status": "1",
+                "is_optional_state": 0,
+                "message": null,
+                "next_action_email_template": null,
+                "parent": "Payable Cheque",
+                "parentfield": "states",
+                "parenttype": "Workflow",
+                "state": "Cheque Deducted",
+                "update_field": null,
+                "update_value": null
+            },
+            {
+                "allow_edit": "All",
+                "avoid_status_override": 0,
+                "doc_status": "2",
+                "is_optional_state": 0,
+                "message": null,
+                "next_action_email_template": null,
+                "parent": "Payable Cheque",
+                "parentfield": "states",
+                "parenttype": "Workflow",
+                "state": "Cheque Cancelled",
+                "update_field": null,
+                "update_value": null
+            }
+        ],
+        "transitions": [
+            {
+                "action": "Deducted",
+                "allow_self_approval": 1,
+                "allowed": "All",
+                "condition": null,
+                "next_state": "Cheque Deducted",
+                "parent": "Payable Cheque",
+                "parentfield": "transitions",
+                "parenttype": "Workflow",
+                "state": "Cheque Issued"
+            },
+            {
+                "action": "Cancel",
+                "allow_self_approval": 1,
+                "allowed": "All",
+                "condition": null,
+                "next_state": "Cheque Cancelled",
+                "parent": "Payable Cheque",
+                "parentfield": "transitions",
+                "parenttype": "Workflow",
+                "state": "Cheque Deducted"
+            }
+        ],
+        "workflow_name": "Payable Cheque",
+        "workflow_state_field": "workflow_state"
+    },
+    {
+        "docstatus": 0,
+        "doctype": "Workflow",
+        "document_type": "Receivable Cheque",
+        "is_active": 1,
+        "modified": "2024-01-07 16:20:11.297254",
+        "name": "Receivable Cheque",
+        "override_status": 0,
+        "send_email_alert": 0,
+        "states": [
+            {
+                "allow_edit": "All",
+                "avoid_status_override": 0,
+                "doc_status": "1",
+                "is_optional_state": 0,
+                "message": null,
+                "next_action_email_template": null,
+                "parent": "Receivable Cheque",
+                "parentfield": "states",
+                "parenttype": "Workflow",
+                "state": "Cheque Received",
+                "update_field": null,
+                "update_value": null
+            },
+            {
+                "allow_edit": "All",
+                "avoid_status_override": 0,
+                "doc_status": "1",
+                "is_optional_state": 0,
+                "message": null,
+                "next_action_email_template": null,
+                "parent": "Receivable Cheque",
+                "parentfield": "states",
+                "parenttype": "Workflow",
+                "state": "Cheque Deposited",
+                "update_field": null,
+                "update_value": null
+            },
+            {
+                "allow_edit": "All",
+                "avoid_status_override": 0,
+                "doc_status": "1",
+                "is_optional_state": 0,
+                "message": null,
+                "next_action_email_template": null,
+                "parent": "Receivable Cheque",
+                "parentfield": "states",
+                "parenttype": "Workflow",
+                "state": "Cheque Collected",
+                "update_field": null,
+                "update_value": null
+            },
+            {
+                "allow_edit": "All",
+                "avoid_status_override": 0,
+                "doc_status": "1",
+                "is_optional_state": 0,
+                "message": null,
+                "next_action_email_template": null,
+                "parent": "Receivable Cheque",
+                "parentfield": "states",
+                "parenttype": "Workflow",
+                "state": "Cheque Returned",
+                "update_field": null,
+                "update_value": null
+            },
+            {
+                "allow_edit": "All",
+                "avoid_status_override": 0,
+                "doc_status": "1",
+                "is_optional_state": 0,
+                "message": null,
+                "next_action_email_template": null,
+                "parent": "Receivable Cheque",
+                "parentfield": "states",
+                "parenttype": "Workflow",
+                "state": "Cheque Rejected",
+                "update_field": null,
+                "update_value": null
+            },
+            {
+                "allow_edit": "All",
+                "avoid_status_override": 0,
+                "doc_status": "2",
+                "is_optional_state": 0,
+                "message": null,
+                "next_action_email_template": null,
+                "parent": "Receivable Cheque",
+                "parentfield": "states",
+                "parenttype": "Workflow",
+                "state": "Cheque Cancelled",
+                "update_field": null,
+                "update_value": null
+            }
+        ],
+        "transitions": [
+            {
+                "action": "Deposit",
+                "allow_self_approval": 1,
+                "allowed": "All",
+                "condition": null,
+                "next_state": "Cheque Deposited",
+                "parent": "Receivable Cheque",
+                "parentfield": "transitions",
+                "parenttype": "Workflow",
+                "state": "Cheque Received"
+            },
+            {
+                "action": "Cancel",
+                "allow_self_approval": 1,
+                "allowed": "All",
+                "condition": null,
+                "next_state": "Cheque Cancelled",
+                "parent": "Receivable Cheque",
+                "parentfield": "transitions",
+                "parenttype": "Workflow",
+                "state": "Cheque Received"
+            },
+            {
+                "action": "Collect",
+                "allow_self_approval": 1,
+                "allowed": "All",
+                "condition": null,
+                "next_state": "Cheque Collected",
+                "parent": "Receivable Cheque",
+                "parentfield": "transitions",
+                "parenttype": "Workflow",
+                "state": "Cheque Deposited"
+            },
+            {
+                "action": "Return",
+                "allow_self_approval": 1,
+                "allowed": "All",
+                "condition": null,
+                "next_state": "Cheque Returned",
+                "parent": "Receivable Cheque",
+                "parentfield": "transitions",
+                "parenttype": "Workflow",
+                "state": "Cheque Deposited"
+            },
+            {
+                "action": "Reject",
+                "allow_self_approval": 1,
+                "allowed": "All",
+                "condition": null,
+                "next_state": "Cheque Rejected",
+                "parent": "Receivable Cheque",
+                "parentfield": "transitions",
+                "parenttype": "Workflow",
+                "state": "Cheque Returned"
+            },
+            {
+                "action": "Deposit",
+                "allow_self_approval": 1,
+                "allowed": "All",
+                "condition": null,
+                "next_state": "Cheque Deposited",
+                "parent": "Receivable Cheque",
+                "parentfield": "transitions",
+                "parenttype": "Workflow",
+                "state": "Cheque Returned"
+            },
+            {
+                "action": "Cancel",
+                "allow_self_approval": 1,
+                "allowed": "All",
+                "condition": null,
+                "next_state": "Cheque Cancelled",
+                "parent": "Receivable Cheque",
+                "parentfield": "transitions",
+                "parenttype": "Workflow",
+                "state": "Cheque Returned"
+            },
+            {
+                "action": "Cancel",
+                "allow_self_approval": 1,
+                "allowed": "All",
+                "condition": null,
+                "next_state": "Cheque Cancelled",
+                "parent": "Receivable Cheque",
+                "parentfield": "transitions",
+                "parenttype": "Workflow",
+                "state": "Cheque Collected"
+            }
+        ],
+        "workflow_name": "Receivable Cheque",
+        "workflow_state_field": "workflow_state"
+    }
+]

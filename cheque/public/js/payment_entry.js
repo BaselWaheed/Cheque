@@ -53,11 +53,14 @@ frappe.ui.form.on("Payment Entry" , {
                     company : frm.doc.company 
                 },
                 callback:(r) => {
-                    if ( r.message  != 0)
+                    if ( r.message  != 0){
                         frm.set_value("reference_no" , r.message.cheque_reference);
                         frm.set_df_property('reference_no', 'read_only', 1) ;
                         frm.set_value("custom_cheque_book" , r.message.active_book);
-                        frm.refresh_fields("reference_no" , "custom_cheque_book");
+                        // frm.refresh_fields("reference_no" , "custom_cheque_book");
+                    }
+
+
                 },
                 error(r) {
                     console.log("Error in get_reference_number_of_cheque");

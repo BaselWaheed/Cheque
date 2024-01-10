@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"id\":\"uLZptN79fA\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">Cheque</span>\",\"col\":12}},{\"id\":\"HJiN-tJVQa\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Payment Entry\",\"col\":3}},{\"id\":\"dHflTRKix8\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Payable Cheque\",\"col\":3}},{\"id\":\"Pm9MV0x7yS\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Cheque Book\",\"col\":3}},{\"id\":\"eYanWw2q34\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Receivable Cheque\",\"col\":3}},{\"id\":\"QuwUF8hpJ4\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"1jUKugqTvn\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"fqIRqcKeTO\",\"type\":\"card\",\"data\":{\"card_name\":\"Cheque\",\"col\":6}},{\"id\":\"S7SWCCDv88\",\"type\":\"card\",\"data\":{\"card_name\":\"Reports\",\"col\":6}}]",
+ "content": "[{\"id\":\"uLZptN79fA\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">Cheque</span>\",\"col\":12}},{\"id\":\"HJiN-tJVQa\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Payment Entry\",\"col\":3}},{\"id\":\"Pm9MV0x7yS\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Cheque Book\",\"col\":3}},{\"id\":\"dHflTRKix8\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Payable Cheque\",\"col\":3}},{\"id\":\"eYanWw2q34\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Receivable Cheque\",\"col\":3}},{\"id\":\"QuwUF8hpJ4\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"1jUKugqTvn\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"fqIRqcKeTO\",\"type\":\"card\",\"data\":{\"card_name\":\"Cheque\",\"col\":6}},{\"id\":\"S7SWCCDv88\",\"type\":\"card\",\"data\":{\"card_name\":\"Reports\",\"col\":6}}]",
  "creation": "2024-01-03 23:54:42.994910",
  "custom_blocks": [],
  "docstatus": 0,
@@ -81,7 +81,7 @@
    "type": "Link"
   }
  ],
- "modified": "2024-01-09 00:46:47.311895",
+ "modified": "2024-01-10 21:01:00.997707",
  "modified_by": "Administrator",
  "module": "Cheque",
  "name": "Cheque",

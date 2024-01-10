@@ -53,15 +53,15 @@ class ChequeBook(Document):
 
 
 	def before_save(self) :
-		self.set_difference_between_serials()
+		# self.set_difference_between_serials()
 		self.set_current_value()
 
 
 	def set_current_value(self) :
 		self.current = self.get("serial_start" , 0) - 1
 
-	def set_difference_between_serials(self) :
-		self.number_of_paper  = (self.serial_end - self.serial_start) + 1
+	# def set_difference_between_serials(self) :
+	# 	self.number_of_paper  = (self.serial_end - self.serial_start) + 1
 
 	def check_if_current_number_true(self , current_number) :
 		return True if self.current == ( current_number - 1 )  else False
@@ -76,23 +76,23 @@ def get_active_cheque_book(bank_account:str) :
 	
 	# return frappe.db.sql("""
 	# 						SELECT 
-	# 								name , MIN(serial_start) as serial_start , current  
+	# 								name serial_start , current  
 	# 						FROM `tabCheque Book` 
 	# 						WHERE docstatus = 1 
 	# 							AND is_finished = 0
 	# 							AND bank_account = %(bank_account)s
+	# 						ORDER BY serial_start ASC;
 	# """, {
 	# 	"bank_account" : bank_account
 	# 	} , as_dict=1)
 
-	return frappe.db.get_all("Cheque Book" ,
-								{
-									"docstatus" : 1 ,
-									"is_finished" : 0 ,
-									"bank_account" : bank_account
-								} ,
-								["current" , "name" , "MIN(serial_start) as serial_start"]
-							)
+	# all_cheque_book = frappe.db.get_all("Cheque Book" , { "docstatus" : 1 , "is_finished" : 0 , "bank_account" : bank_account } ,["current" , "name" , "MIN(serial_start) as serial_start"])
+
+	# if all_cheque_book :
+		
+
+
+	return frappe.db.get_all("Cheque Book" , { "docstatus" : 1 , "is_finished" : 0 , "bank_account" : bank_account } ,["current" , "name" , "MIN(serial_start) as serial_start"])
 
 
 

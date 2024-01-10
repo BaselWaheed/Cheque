@@ -4,6 +4,7 @@
 frappe.ui.form.on('Cheque Book', {
 	refresh: function(frm) {
 		frm.trigger("add_set_query_to_bank_account") ;
+		frm.trigger("add_new_custom_button") ;
 	},
 
 	add_set_query_to_bank_account(frm){
@@ -17,13 +18,56 @@ frappe.ui.form.on('Cheque Book', {
 			};
 		})
 	},
-
-	validate(frm) {
-		frm.trigger("validate_serial_start_and_serial_end");
+	number_of_cheques(frm){
+		if (frm.doc.serial_start){
+			let serial_end = frm.doc.serial_start + frm.doc.number_of_cheques -1;
+			frm.set_value("serial_end" , serial_end)
+		}
+		
 	},
 
-	validate_serial_start_and_serial_end(frm) {
-		if (frm.doc.serial_start > frm.doc.serial_end )
-			frappe.throw(title=__ ("Serial"),msg= __("Serial Start Can not Greater Than Serial End"))
+	add_new_custom_button(frm){
+		if ( frm.doc.docstatus == 1 && frappe.user.has_role("Accounts Manager") == true){
+			frm.add_custom_button(__("Update Cheque Number"), function() {
+				let d = new frappe.ui.Dialog({
+					title: "Number OF Next Cheque",
+					fields: [
+						{
+							label: 'Current Number',
+							fieldname: 'current',
+							fieldtype: 'Int',
+							read_only :1 ,
+							default : cur_frm.doc.current + 1
+						},
+						{
+							fieldtype :'Column Break'
+						},
+						{
+							label: 'Number',
+							fieldname: 'number',
+							fieldtype: 'Int',
+							reqd : 1
+						},
+					],
+					size: 'small', // small, large, extra-large 
+					primary_action_label: 'Submit',
+					primary_action(values) {
+						frm.set_value("current" , values.number - 1);
+						frm.save("Update") ;
+						d.hide();
+					}
+				});
+				
+				d.show();
+			}).css({"background-color": "#1366ae", "color": "white"});
+		}
 	}
+	// validate(frm) {
+	// 	frm.trigger("validate_serial_start_and_serial_end");
+	// },
+
+	// validate_serial_start_and_serial_end(frm) {
+	// 	if (frm.doc.serial_start > frm.doc.serial_end )
+	// 		frappe.throw(title=__ ("Serial"),msg= __("Serial Start Can not Greater Than Serial End"))
+	// }
 });
