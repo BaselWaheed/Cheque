@@ -77,15 +77,14 @@ doctype_js = {"Payment Entry" : "public/js/payment_entry.js"}
 # To set up dependencies/integrations with other apps
 # Name of the app being installed is passed as an argument
 
-before_app_install = "cheque.utils.before_app_install"
-# after_app_install = "cheque.utils.after_app_install"
+# before_app_install = "cheque.utils.before_app_install"
+after_app_install = "cheque.utils.after_app_install"
 
 # Integration Cleanup
 # -------------------
 # To clean up dependencies/integrations with other apps
 # Name of the app being uninstalled is passed as an argument
 
-# before_app_uninstall = "cheque.utils.before_app_uninstall"
 before_app_uninstall = "cheque.utils.before_app_uninstall"
 # app_include_icons ="public/icons/icons.svg"
 # Desk Notifications

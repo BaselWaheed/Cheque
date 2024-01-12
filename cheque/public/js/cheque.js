@@ -30,6 +30,7 @@ class CustomWorkflow extends frappe.ui.form.States {
 						// set the workflow_action for use in form scripts
 						me.frm.selected_workflow_action = d.action;
 						if (me.frm.doc.doctype  == "Receivable Cheque" && d.action != "Cancel") {
+							console.log(d.action)
 							frappe.prompt([
 								{
 									label: 'Cheque Date',
@@ -37,12 +38,47 @@ class CustomWorkflow extends frappe.ui.form.States {
 									fieldtype: 'Date',
 									reqd : 1
 								},
+
+								{
+									fieldtype : 'Section Break',
+									hidden : d.action == "Collect" ? 0 : 1
+								},
+								{
+									label : 'Bank expenses Account' ,
+									fieldname : 'bank_expense_account' ,
+									fieldtype : 'Link',
+									options : 'Account',
+									get_query : function () {
+										return {
+											filters: {
+												"is_group": 0,
+												"company": me.frm.doc.company ,
+												"account_type": "Bank"
+											}
+										}
+									},
+									hidden : d.action == "Collect" ? 0 : 1
+								},
+
+	
+								{
+									fieldtype : 'Column Break',
+									hidden : d.action == "Collect" ? 0 : 1
+								},
+								{
+									label : 'Amount' ,
+									fieldname : 'amount' ,
+									fieldtype : 'Float',
+									hidden : d.action == "Collect" ? 0 : 1
+								}
 							], async (values) => {
 								await me.frm.call({
 									method : "set_cheque_date" ,
 									doc: me.frm.doc ,
 									args : {
 										cheque_date : values.cheque_date,
+										bank_expense_account : values.bank_expense_account || null,
+										amount : values.amount || null,
 									},
 								})
 								// me.frm.save('Update');

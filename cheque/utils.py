@@ -1,7 +1,7 @@
 import frappe
 import click
 import os
-from frappe.core.doctype.data_import.data_import import export_json, import_doc
+from frappe.core.doctype.data_import.data_import import  import_doc
 
 def before_app_uninstall(app_name):
     """ Remove Custom Field After Uninstall App """
@@ -9,11 +9,17 @@ def before_app_uninstall(app_name):
 
 
 def delete_custom_field(app_name):
+
+    workflow = { "dt" : "Workflow", "filters" : [ [ "name" , "in" , ( "Payable Cheque", "Receivable Cheque" )]] }
+
     click.secho(
 		"Removing Custom Field From App => {} ".format(app_name) ,
-		fg="green"
+		fg="red"
 	)
+
     fixtures = frappe.get_hooks("fixtures")
+
+    fixtures.append(workflow)
 
     for row in fixtures :
         doctype , filters = row.get("dt") , row.get("filters", {})
@@ -22,8 +28,8 @@ def delete_custom_field(app_name):
     frappe.db.commit()
 
 
-def before_app_install(app_name):
-    """ Install Workflow After App Install """
+def after_app_install(app_name):
+    """ Install Workflow After App Install """ 
     install_work_flow(app_name)
 
 
