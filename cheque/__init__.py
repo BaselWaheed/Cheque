@@ -46,7 +46,8 @@ def create_journal_entry_for_cheque(**kwargs) :
             "credit" : account.get("credit" , 0),
             "credit_in_account_currency" :  account.get("credit_in_account_currency" , 0) ,
             "party" : account.get("party") ,
-            "party_type" : account.get("party_type") 
+            "party_type" : account.get("party_type") ,
+            "cost_center" : account.get("cost_center"),
         })
 
     new_journal_entry.flags.ignore_permissions = 1
