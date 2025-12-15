@@ -10,13 +10,14 @@ from cheque import create_journal_entry_for_cheque , get_default_accounts_of_com
 class ReceivableCheque(Document):
 
 	@frappe.whitelist()
-	def set_cheque_date(self , cheque_date ,amount  , bank_expense_account) :
+	def set_cheque_date(self , cheque_date ,amount  , bank_expense_account , cost_center) :
 
 		fields_dict = {"cheque_date" : cheque_date }
-		if  amount  and bank_expense_account :
+		if  amount  and bank_expense_account and cost_center:
 			fields_dict.update({
 				"bank_expense_amount" : amount ,
 				"bank_expense_account" : bank_expense_account ,
+				"cost_center" : cost_center ,
 			})
 
 		frappe.db.set_value(self.doctype, self.name ,fields_dict ,update_modified=False)
@@ -73,7 +74,7 @@ class ReceivableCheque(Document):
 			"credit_in_account_currency" : self.paid_amount
 		})
 
-		if self.bank_expense_amount > 0  and self.bank_expense_account :
+		if self.bank_expense_amount > 0  and self.bank_expense_account and self.cost_center :
 
 			accounts.append({
 				"account" : self.bank_account ,
@@ -84,7 +85,8 @@ class ReceivableCheque(Document):
 			accounts.append(({
 				"account" : self.bank_expense_account ,
 				"debit" : self.bank_expense_amount ,
-				"debit_in_account_currency" : self.bank_expense_amount
+				"debit_in_account_currency" : self.bank_expense_amount ,
+				"cost_center" : self.cost_center ,
 			}))
 
 	
