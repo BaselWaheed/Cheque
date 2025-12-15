@@ -73,7 +73,6 @@ class CustomWorkflow extends frappe.ui.form.States {
 										}
 									},
 									hidden : d.action == "Collect" ? 0 : 1,
-                                    reqd : d.action == "Collect" ? 0 : 1,
 								},
 
 	
