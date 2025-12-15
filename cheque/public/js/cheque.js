@@ -53,7 +53,7 @@ class CustomWorkflow extends frappe.ui.form.States {
 											filters: {
 												"is_group": 0,
 												"company": me.frm.doc.company ,
-												"account_type": "Bank"
+												"account_type": "Expense Account"
 											}
 										}
 									},
