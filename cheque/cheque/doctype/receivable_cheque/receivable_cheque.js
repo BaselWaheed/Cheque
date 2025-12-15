@@ -26,7 +26,7 @@ frappe.ui.form.on('Receivable Cheque', {
 				filters: {
 					"is_group": 0,
 					"company": doc.company ,
-					"account_type": "Expense Account"
+					"account_type": "Bank"
 				}
 			};
 		})
