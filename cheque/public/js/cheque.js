@@ -59,6 +59,22 @@ class CustomWorkflow extends frappe.ui.form.States {
 									},
 									hidden : d.action == "Collect" ? 0 : 1
 								},
+								{
+									label : __("Cost Center") ,
+									fieldname : 'cost_center' ,
+									fieldtype : 'Link',
+									options : 'Cost Center',
+									get_query : function () {
+										return {
+											filters: {
+												"is_group": 0,
+												"company": me.frm.doc.company ,
+											}
+										}
+									},
+									hidden : d.action == "Collect" ? 0 : 1,
+                                    reqd : d.action == "Collect" ? 0 : 1,
+								},
 
 	
 								{
@@ -79,6 +95,7 @@ class CustomWorkflow extends frappe.ui.form.States {
 										cheque_date : values.cheque_date,
 										bank_expense_account : values.bank_expense_account || null,
 										amount : values.amount || null,
+										cost_center : values.cost_center || null,
 									},
 								})
 								// me.frm.save('Update');
