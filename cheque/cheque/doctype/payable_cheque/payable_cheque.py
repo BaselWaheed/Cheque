@@ -6,13 +6,17 @@ from frappe.model.document import Document
 from cheque import get_default_accounts_of_company , create_journal_entry_for_cheque
 from frappe.utils import today
 from frappe import _
+from erpnext.accounts.party import get_party_account
 
 class PayableCheque(Document):
 	
 	def on_update_after_submit(self) :
+		accounts  = []
 		if self.workflow_state == "Cheque Deducted" :
 			self.create_journal_entry()
 			self.reload()
+		if self.workflow_state == "Cheque Returned" :
+			self.make_return_action(accounts)
 
 
 	def get_accounts_to_journal_entry(self) :
@@ -69,7 +73,27 @@ class PayableCheque(Document):
 			"idx" : len(self.cheque_reference) + 1
 		}).submit()
 
-		
+	def make_return_action(self , accounts) :
+		self.get_debit_account(accounts)
+		self.get_party_account(accounts)
+		journal_entry = create_journal_entry_for_cheque(
+			cheque_no = self.reference_no ,
+			cheque_date = self.reference_date ,
+			company = self.company ,
+			posting_date = today() ,
+			accounts = accounts 
+		)
+		self.create_cheque_reference(journal_entry)
+  
+	def get_party_account(self , accounts) :
+		party_account = get_party_account(self.party_type, self.party, self.company or frappe.defaults.get_defaults().get('company'))
+		accounts.append({
+			"account" : party_account ,
+			"party_type" : self.party_type ,
+			"party" : self.party ,
+			"credit" : self.paid_amount ,
+			"credit_in_account_currency" : self.paid_amount
+		})
 
 	def on_cancel(self) :
 

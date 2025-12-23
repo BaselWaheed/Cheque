@@ -4,7 +4,7 @@
         "doctype": "Workflow",
         "document_type": "Payable Cheque",
         "is_active": 1,
-        "modified": "2024-01-09 02:22:24.261735",
+        "modified": "2025-12-23 23:39:49.768347",
         "name": "Payable Cheque",
         "override_status": 0,
         "send_email_alert": 0,
@@ -42,6 +42,21 @@
             {
                 "allow_edit": "All",
                 "avoid_status_override": 0,
+                "doc_status": "1",
+                "is_optional_state": 0,
+                "message": null,
+                "next_action_email_template": null,
+                "parent": "Payable Cheque",
+                "parentfield": "states",
+                "parenttype": "Workflow",
+                "state": "Cheque Returned",
+                "update_field": null,
+                "update_value": null,
+                "workflow_builder_id": null
+            },
+            {
+                "allow_edit": "All",
+                "avoid_status_override": 0,
                 "doc_status": "2",
                 "is_optional_state": 0,
                 "message": null,
@@ -69,6 +84,18 @@
                 "workflow_builder_id": null
             },
             {
+                "action": "Return",
+                "allow_self_approval": 1,
+                "allowed": "All",
+                "condition": null,
+                "next_state": "Cheque Returned",
+                "parent": "Payable Cheque",
+                "parentfield": "transitions",
+                "parenttype": "Workflow",
+                "state": "Cheque Issued",
+                "workflow_builder_id": null
+            },
+            {
                 "action": "Cancel",
                 "allow_self_approval": 1,
                 "allowed": "All",
@@ -78,6 +105,18 @@
                 "parentfield": "transitions",
                 "parenttype": "Workflow",
                 "state": "Cheque Deducted",
+                "workflow_builder_id": null
+            },
+            {
+                "action": "Cancel",
+                "allow_self_approval": 1,
+                "allowed": "All",
+                "condition": null,
+                "next_state": "Cheque Cancelled",
+                "parent": "Payable Cheque",
+                "parentfield": "transitions",
+                "parenttype": "Workflow",
+                "state": "Cheque Returned",
                 "workflow_builder_id": null
             }
         ],
