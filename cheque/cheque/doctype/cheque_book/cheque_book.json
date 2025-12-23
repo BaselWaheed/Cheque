@@ -1,0 +1,175 @@
+{
+ "actions": [],
+ "autoname": "format:{bank_account}-{serial_start}",
+ "creation": "2024-01-05 10:01:35.571998",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "bank_account",
+  "bank_number",
+  "column_break_x62e0",
+  "company",
+  "section_break_7uhip",
+  "serial_start",
+  "column_break_dov6e",
+  "number_of_cheques",
+  "column_break_bszkr",
+  "serial_end",
+  "section_break_gg4q3",
+  "is_finished",
+  "current",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "bank_account",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Bank Account",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Cheque Book",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fetch_from": "bank_account.custom_swift_number",
+   "fieldname": "bank_number",
+   "fieldtype": "Data",
+   "label": "Bank Number",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_7uhip",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "serial_start",
+   "fieldtype": "Int",
+   "label": "Serial Start",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_dov6e",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "serial_end",
+   "fieldtype": "Int",
+   "label": "Serial End",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_bszkr",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_x62e0",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "remember_last_selected_value": 1,
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_finished",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Is Finished"
+  },
+  {
+   "fieldname": "section_break_gg4q3",
+   "fieldtype": "Section Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "current",
+   "fieldtype": "Int",
+   "hidden": 1,
+   "label": "Current"
+  },
+  {
+   "fieldname": "number_of_cheques",
+   "fieldtype": "Int",
+   "label": "Number Of Cheques",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2024-01-10 23:20:57.848017",
+ "modified_by": "Administrator",
+ "module": "Cheque",
+ "name": "Cheque Book",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "select": 1,
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

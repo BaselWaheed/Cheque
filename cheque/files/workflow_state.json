@@ -1,0 +1,38 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-01-06 01:25:22.134400",
+  "name": "Cheque Issued",
+  "style": "Primary",
+  "workflow_state_name": "Cheque Issued"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-01-06 11:30:11.467750",
+  "name": "Cheque Deposited",
+  "style": "Info",
+  "workflow_state_name": "Cheque Deposited"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-01-06 11:30:43.310315",
+  "name": "Cheque Returned",
+  "style": "Warning",
+  "workflow_state_name": "Cheque Returned"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-01-05 23:18:06.049457",
+  "name": "Cheque Rejected",
+  "style": "",
+  "workflow_state_name": "Cheque Rejected"
+ }
+]

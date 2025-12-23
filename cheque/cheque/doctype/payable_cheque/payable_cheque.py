@@ -1,0 +1,94 @@
+# Copyright (c) 2024, Eg Basel Waheed and contributors
+# For license information, please see license.txt
+
+import frappe
+from frappe.model.document import Document
+from cheque import get_default_accounts_of_company , create_journal_entry_for_cheque
+from frappe.utils import today
+from frappe import _
+
+class PayableCheque(Document):
+	
+	def on_update_after_submit(self) :
+		if self.workflow_state == "Cheque Deducted" :
+			self.create_journal_entry()
+			self.reload()
+
+
+	def get_accounts_to_journal_entry(self) :
+		accounts = []
+
+		self.get_debit_account(accounts)
+		self.get_credit_account(accounts)
+		return accounts
+	
+
+	def get_debit_account(self , accounts) :
+		debit_account = get_default_accounts_of_company(self.company)
+
+		if not debit_account.get("custom_payable_notes_account") :
+			frappe.throw(_("Default Account In Company Missing "))
+
+		accounts.append({
+			"account" : debit_account.get("custom_payable_notes_account") ,
+			"debit" : self.paid_amount ,
+			"debit_in_account_currency" : self.paid_amount ,
+		})
+
+
+	def get_credit_account(self , accounts) :
+		accounts.append({
+			"account" : self.bank_account ,
+			"credit" : self.paid_amount ,
+			"credit_in_account_currency" : self.paid_amount
+		})
+
+
+	def create_journal_entry(self) :
+		accounts = self.get_accounts_to_journal_entry()
+
+		journal_entry = create_journal_entry_for_cheque(
+			cheque_no = self.reference_no ,
+			cheque_date = self.reference_date ,
+			company = self.company ,
+			posting_date = today() ,
+			accounts = accounts 
+		)
+		self.create_cheque_reference(journal_entry)
+
+
+	def create_cheque_reference(self , journal_entry ) :
+		frappe.get_doc({
+			"doctype" : "Cheque Reference" ,
+			"parent" : self.name , 
+			"date" : today() ,
+			"journal_entry" : journal_entry.name ,
+			"cheque_status" : self.workflow_state ,
+			"parenttype" : self.doctype ,
+			'parentfield': 'cheque_reference' ,
+			"idx" : len(self.cheque_reference) + 1
+		}).submit()
+
+		
+
+	def on_cancel(self) :
+
+		self.cancel_payment_entry()
+		self.cancel_journal_entry()
+
+	def cancel_payment_entry(self) :
+		if frappe.db.exists("Payment Entry" , {"name" : self.payment_entry , "docstatus" : 1 }) :
+			frappe.get_doc("Payment Entry" , self.payment_entry).cancel()
+
+	def cancel_journal_entry(self) :
+
+		for entry in self.cheque_reference :
+			if entry.get("journal_entry")  and entry.get("journal_entry") != None:
+				if frappe.db.exists("Journal Entry" , {"name" : entry.journal_entry , "docstatus" : 1 }) :
+					frappe.get_doc("Journal Entry" , entry.journal_entry).cancel()
+
+		
+
+	
+
+
