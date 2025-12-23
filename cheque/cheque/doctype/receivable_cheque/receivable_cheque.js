@@ -9,7 +9,7 @@ frappe.ui.form.on('Receivable Cheque', {
 		}
 		
 		frm.trigger("add_set_query_to_bank_account") ;
-		frm.set_df_property('bank_account', 'reqd', 1) ;
+		frm.trigger("set_required_fields") ;
 		// frm.set_df_property('cheque_date', 'reqd', 1) ;
 
 
@@ -18,8 +18,18 @@ frappe.ui.form.on('Receivable Cheque', {
 
 		// }
 	},
-
-
+	mode_of_payment(frm) {
+		frm.trigger("set_required_fields") ;
+	},
+	set_required_fields(frm){
+		if (frm.doc.mode_of_payment == "Bank") {
+			frm.set_df_property('bank_account', 'reqd', 1) ;
+			frm.set_df_property('cash_account', 'reqd', 0) ;
+		} else {
+			frm.set_df_property('bank_account', 'reqd', 0) ;
+			frm.set_df_property('cash_account', 'reqd', 1) ;
+		}
+	},
 	add_set_query_to_bank_account(frm){
 		frm.set_query("bank_account" ,(doc) => {
 			return {

@@ -21,7 +21,8 @@
                 "parenttype": "Workflow",
                 "state": "Cheque Issued",
                 "update_field": null,
-                "update_value": null
+                "update_value": null,
+                "workflow_builder_id": null
             },
             {
                 "allow_edit": "All",
@@ -35,7 +36,8 @@
                 "parenttype": "Workflow",
                 "state": "Cheque Deducted",
                 "update_field": null,
-                "update_value": null
+                "update_value": null,
+                "workflow_builder_id": null
             },
             {
                 "allow_edit": "All",
@@ -49,7 +51,8 @@
                 "parenttype": "Workflow",
                 "state": "Cheque Cancelled",
                 "update_field": null,
-                "update_value": null
+                "update_value": null,
+                "workflow_builder_id": null
             }
         ],
         "transitions": [
@@ -62,7 +65,8 @@
                 "parent": "Payable Cheque",
                 "parentfield": "transitions",
                 "parenttype": "Workflow",
-                "state": "Cheque Issued"
+                "state": "Cheque Issued",
+                "workflow_builder_id": null
             },
             {
                 "action": "Cancel",
@@ -73,9 +77,11 @@
                 "parent": "Payable Cheque",
                 "parentfield": "transitions",
                 "parenttype": "Workflow",
-                "state": "Cheque Deducted"
+                "state": "Cheque Deducted",
+                "workflow_builder_id": null
             }
         ],
+        "workflow_data": null,
         "workflow_name": "Payable Cheque",
         "workflow_state_field": "workflow_state"
     },
@@ -84,7 +90,7 @@
         "doctype": "Workflow",
         "document_type": "Receivable Cheque",
         "is_active": 1,
-        "modified": "2024-01-07 16:20:11.297254",
+        "modified": "2025-12-23 22:49:22.953252",
         "name": "Receivable Cheque",
         "override_status": 0,
         "send_email_alert": 0,
@@ -101,7 +107,8 @@
                 "parenttype": "Workflow",
                 "state": "Cheque Received",
                 "update_field": null,
-                "update_value": null
+                "update_value": null,
+                "workflow_builder_id": null
             },
             {
                 "allow_edit": "All",
@@ -115,7 +122,8 @@
                 "parenttype": "Workflow",
                 "state": "Cheque Deposited",
                 "update_field": null,
-                "update_value": null
+                "update_value": null,
+                "workflow_builder_id": null
             },
             {
                 "allow_edit": "All",
@@ -129,7 +137,8 @@
                 "parenttype": "Workflow",
                 "state": "Cheque Collected",
                 "update_field": null,
-                "update_value": null
+                "update_value": null,
+                "workflow_builder_id": null
             },
             {
                 "allow_edit": "All",
@@ -143,7 +152,8 @@
                 "parenttype": "Workflow",
                 "state": "Cheque Returned",
                 "update_field": null,
-                "update_value": null
+                "update_value": null,
+                "workflow_builder_id": null
             },
             {
                 "allow_edit": "All",
@@ -157,7 +167,8 @@
                 "parenttype": "Workflow",
                 "state": "Cheque Rejected",
                 "update_field": null,
-                "update_value": null
+                "update_value": null,
+                "workflow_builder_id": null
             },
             {
                 "allow_edit": "All",
@@ -171,7 +182,8 @@
                 "parenttype": "Workflow",
                 "state": "Cheque Cancelled",
                 "update_field": null,
-                "update_value": null
+                "update_value": null,
+                "workflow_builder_id": null
             }
         ],
         "transitions": [
@@ -184,7 +196,20 @@
                 "parent": "Receivable Cheque",
                 "parentfield": "transitions",
                 "parenttype": "Workflow",
-                "state": "Cheque Received"
+                "state": "Cheque Received",
+                "workflow_builder_id": null
+            },
+            {
+                "action": "Collect",
+                "allow_self_approval": 1,
+                "allowed": "All",
+                "condition": "doc.mode_of_payment == \"Cash\"",
+                "next_state": "Cheque Collected",
+                "parent": "Receivable Cheque",
+                "parentfield": "transitions",
+                "parenttype": "Workflow",
+                "state": "Cheque Received",
+                "workflow_builder_id": null
             },
             {
                 "action": "Cancel",
@@ -195,7 +220,8 @@
                 "parent": "Receivable Cheque",
                 "parentfield": "transitions",
                 "parenttype": "Workflow",
-                "state": "Cheque Received"
+                "state": "Cheque Received",
+                "workflow_builder_id": null
             },
             {
                 "action": "Collect",
@@ -206,7 +232,8 @@
                 "parent": "Receivable Cheque",
                 "parentfield": "transitions",
                 "parenttype": "Workflow",
-                "state": "Cheque Deposited"
+                "state": "Cheque Deposited",
+                "workflow_builder_id": null
             },
             {
                 "action": "Return",
@@ -217,7 +244,8 @@
                 "parent": "Receivable Cheque",
                 "parentfield": "transitions",
                 "parenttype": "Workflow",
-                "state": "Cheque Deposited"
+                "state": "Cheque Deposited",
+                "workflow_builder_id": null
             },
             {
                 "action": "Reject",
@@ -228,7 +256,8 @@
                 "parent": "Receivable Cheque",
                 "parentfield": "transitions",
                 "parenttype": "Workflow",
-                "state": "Cheque Returned"
+                "state": "Cheque Returned",
+                "workflow_builder_id": null
             },
             {
                 "action": "Deposit",
@@ -239,7 +268,8 @@
                 "parent": "Receivable Cheque",
                 "parentfield": "transitions",
                 "parenttype": "Workflow",
-                "state": "Cheque Returned"
+                "state": "Cheque Returned",
+                "workflow_builder_id": null
             },
             {
                 "action": "Cancel",
@@ -250,7 +280,8 @@
                 "parent": "Receivable Cheque",
                 "parentfield": "transitions",
                 "parenttype": "Workflow",
-                "state": "Cheque Returned"
+                "state": "Cheque Collected",
+                "workflow_builder_id": null
             },
             {
                 "action": "Cancel",
@@ -261,9 +292,11 @@
                 "parent": "Receivable Cheque",
                 "parentfield": "transitions",
                 "parenttype": "Workflow",
-                "state": "Cheque Collected"
+                "state": "Cheque Returned",
+                "workflow_builder_id": null
             }
         ],
+        "workflow_data": null,
         "workflow_name": "Receivable Cheque",
         "workflow_state_field": "workflow_state"
     }

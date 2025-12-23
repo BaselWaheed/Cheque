@@ -23,14 +23,16 @@ class ReceivableCheque(Document):
 		frappe.db.set_value(self.doctype, self.name ,fields_dict ,update_modified=False)
 		frappe.db.commit()
 	
-	def validate_bank_account(self):
+	def validate_account(self):
 
-		if not self.bank_account :
+		if self.mode_of_payment == "Bank" and not self.bank_account :
 			frappe.throw(_("Bank Account is Missing"))
+		elif self.mode_of_payment == "Cash" and not self.cash_account :
+			frappe.throw(_("Cash Account is Missing"))
 	
 	def on_update_after_submit(self) :
 		accounts  = [] 
-		self.validate_bank_account()
+		self.validate_account()
 		if self.workflow_state == "Cheque Deposited" :
 			self.make_deposit_action(accounts)
 		
@@ -63,31 +65,43 @@ class ReceivableCheque(Document):
 
 
 	def make_collect_action(self , accounts) :
-		accounts.append({
-			"account" : self.bank_account ,
-			"debit" : self.paid_amount ,
-			"debit_in_account_currency" : self.paid_amount ,
-		})
-		accounts.append({
-			"account" : get_default_accounts_of_company(self.company).get("custom_cheque_under_collection_account") ,
-			"credit" : self.paid_amount ,
-			"credit_in_account_currency" : self.paid_amount
-		})
-
-		if self.bank_expense_amount > 0  and self.bank_expense_account and self.cost_center :
-
+		if self.mode_of_payment == "Bank" :
 			accounts.append({
 				"account" : self.bank_account ,
-				"credit" : self.bank_expense_amount ,
-				"credit_in_account_currency" : self.bank_expense_amount
+				"debit" : self.paid_amount ,
+				"debit_in_account_currency" : self.paid_amount ,
+			})
+			accounts.append({
+				"account" : get_default_accounts_of_company(self.company).get("custom_cheque_under_collection_account") ,
+				"credit" : self.paid_amount ,
+				"credit_in_account_currency" : self.paid_amount
 			})
 
-			accounts.append(({
-				"account" : self.bank_expense_account ,
-				"debit" : self.bank_expense_amount ,
-				"debit_in_account_currency" : self.bank_expense_amount ,
-				"cost_center" : self.cost_center ,
-			}))
+			if self.bank_expense_amount > 0  and self.bank_expense_account and self.cost_center :
+
+				accounts.append({
+					"account" : self.bank_account ,
+					"credit" : self.bank_expense_amount ,
+					"credit_in_account_currency" : self.bank_expense_amount
+				})
+
+				accounts.append(({
+					"account" : self.bank_expense_account ,
+					"debit" : self.bank_expense_amount ,
+					"debit_in_account_currency" : self.bank_expense_amount ,
+					"cost_center" : self.cost_center ,
+				}))
+		elif self.mode_of_payment == "Cash" :
+			accounts.append({
+				"account" : self.cash_account ,
+				"debit" : self.paid_amount ,
+				"debit_in_account_currency" : self.paid_amount ,
+			})
+			accounts.append({
+				"account" : get_default_accounts_of_company(self.company).get("custom_receivable_notes_account") ,
+				"credit" : self.paid_amount ,
+				"credit_in_account_currency" : self.paid_amount
+			})
 
 	
 	def make_return_action(self , accounts):
