@@ -63,8 +63,8 @@ class ChequeBook(Document):
 	# def set_difference_between_serials(self) :
 	# 	self.number_of_paper  = (self.serial_end - self.serial_start) + 1
 
-	def check_if_current_number_true(self , current_number) :
-		return True if self.current == ( current_number - 1 )  else False
+	def check_if_current_number_true(self, current_number):
+	    return self.serial_start <= current_number <= self.serial_end and self.current == (current_number - 1)
 	
 
 	def update_is_finished(self , current_number) :
