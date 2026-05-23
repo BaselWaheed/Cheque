@@ -52,7 +52,7 @@ frappe.ui.form.on('Cheque Book', {
 					size: 'small', // small, large, extra-large 
 					primary_action_label: 'Submit',
 					primary_action(values) {
-						if ( frm.doc.serial_start <= current_number && current_number <= frm.doc.serial_end ) {
+						if ( frm.doc.serial_start <= values.number && values.number <= frm.doc.serial_end ) {
 							frm.set_value("current" , values.number - 1);
 							frm.save("Update") ;
 							d.hide();
