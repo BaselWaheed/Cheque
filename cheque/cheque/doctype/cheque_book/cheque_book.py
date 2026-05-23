@@ -4,7 +4,7 @@
 import frappe
 from frappe.model.document import Document
 from frappe import _
-
+from frappe.utils import cint
 
 class ChequeBook(Document):
 
@@ -64,7 +64,7 @@ class ChequeBook(Document):
 	# 	self.number_of_paper  = (self.serial_end - self.serial_start) + 1
 
 	def check_if_current_number_true(self , current_number) :
-		return True if self.current == ( current_number - 1 )  else False
+		return True if self.current == ( cint(current_number) - 1 )  else False
 	
 
 	def update_is_finished(self , current_number) :

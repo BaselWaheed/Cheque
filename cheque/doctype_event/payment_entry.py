@@ -122,14 +122,14 @@ def update_current_value_in_cheque_book(**kwargs):
 
     if kwargs.get("active_book") and kwargs.get("reference_no"):
 
-        check_book = frappe.get_doc("Cheque Book", kwargs.get("active_book"))
+        cheque_book = frappe.get_doc("Cheque Book", kwargs.get("active_book"))
 
-        check_book_true_or_false  = check_book.check_if_current_number_true(kwargs.get("reference_no"))
+        cheque_book_true_or_false  = cheque_book.check_if_current_number_true(kwargs.get("reference_no"))
 
-        if not check_book_true_or_false :
-            frappe.throw("Check Number is corrupted")
+        if not cheque_book_true_or_false :
+            frappe.throw("Cheque Number is corrupted")
 
-        is_finished = check_book.update_is_finished(kwargs.get("reference_no"))
+        is_finished = cheque_book.update_is_finished(kwargs.get("reference_no"))
 
         set_new_value(kwargs.get("active_book"), kwargs.get("reference_no") , is_finished)
         
