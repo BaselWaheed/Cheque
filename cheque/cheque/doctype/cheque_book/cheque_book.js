@@ -30,10 +30,10 @@ frappe.ui.form.on('Cheque Book', {
 		if ( frm.doc.docstatus == 1 && frappe.user.has_role("Accounts Manager") == true){
 			frm.add_custom_button(__("Update Cheque Number"), function() {
 				let d = new frappe.ui.Dialog({
-					title: "Number OF Next Cheque",
+					title: __("Number OF Next Cheque"),
 					fields: [
 						{
-							label: 'Current Number',
+							label: __('Current Number'),
 							fieldname: 'current',
 							fieldtype: 'Int',
 							read_only :1 ,
@@ -43,7 +43,7 @@ frappe.ui.form.on('Cheque Book', {
 							fieldtype :'Column Break'
 						},
 						{
-							label: 'Number',
+							label: __('Number'),
 							fieldname: 'number',
 							fieldtype: 'Int',
 							reqd : 1
@@ -52,13 +52,17 @@ frappe.ui.form.on('Cheque Book', {
 					size: 'small', // small, large, extra-large 
 					primary_action_label: 'Submit',
 					primary_action(values) {
-						frm.set_value("current" , values.number - 1);
-						frm.save("Update") ;
-						d.hide();
+						if ( frm.doc.serial_start <= current_number && current_number <= frm.doc.serial_end ) {
+							frm.set_value("current" , values.number - 1);
+							frm.save("Update") ;
+							d.hide();
+						} else {
+							frappe.msgprint(__("Number Not Correct"))
+						}
 					}
-				});
+            });
 				
-				d.show();
+			d.show();
 			}).css({"background-color": "#1366ae", "color": "white"});
 		}
 	}
