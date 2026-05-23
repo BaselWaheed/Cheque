@@ -64,6 +64,10 @@ class ChequeBook(Document):
 	# 	self.number_of_paper  = (self.serial_end - self.serial_start) + 1
 
 	def check_if_current_number_true(self, current_number):
+	    try:
+	        current_number = int(current_number)
+	    except (TypeError, ValueError):
+	        return False
 	    return self.serial_start <= current_number <= self.serial_end and self.current == (current_number - 1)
 	
 
