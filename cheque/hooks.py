@@ -29,7 +29,10 @@ app_include_js = "/assets/cheque/js/cheque.js"
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
-doctype_js = {"Payment Entry" : "public/js/payment_entry.js"}
+doctype_js = {
+    "Payment Entry" : "public/js/payment_entry.js" ,
+    "Company" : "public/js/company.js" ,
+}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
@@ -121,6 +124,7 @@ doc_events = {
 	"Payment Entry": {
 		"on_submit": "cheque.doctype_event.payment_entry.payment_entry_on_submit",
 		"on_cancel": "cheque.doctype_event.payment_entry.payment_entry_on_cancel",
+		"on_trash": "cheque.doctype_event.payment_entry.delete_rejected_cheque_ledger",
 		# "on_trash": "method"
 	}
 }
@@ -232,6 +236,9 @@ fixtures = [
 
                 "Payment Entry-custom_cheque_book" ,
                 "Payment Entry-custom_cheque_bank_account" ,
+                "Payment Entry-custom_is_advance" ,
+                "Payment Entry-custom_section_break_rgroh" ,
+                "Payment Entry-custom_rejected_cheques" ,
 
                 # Company 
                 "Company-custom_cheque_settings",
@@ -247,43 +254,7 @@ fixtures = [
             )]
         ]
     },
-    # {
-    #     "dt" : "Workflow State",
-    #     "filters" : [
-    #         [ "name" , "in" , (
-    #             "Cheque Returned",
-    #             "Cheque Deposited" ,
-    #             "Cheque Received"
-    #             "Cheque Collected",
-    #             "Cheque Rejected",
-    #             "Cheque Issued",
-    #             "Cheque Cancelled"
-    #             "Cheque Deducted"
-
-    #         )]
-    #     ]
-    # },
-    # {
-    #     "dt" : "Workflow Action Master",
-    #     "filters" : [
-    #         [ "name" , "in" , (
-    #             "Return" ,
-    #             "Collect",
-    #             "Cancel",
-    #             "Deposit",
-    #             "Deducted",
-    #             "Reject",
-
-    #         )]
-    #     ]
-    # },
-    # {
-    #     "dt" : "Workflow",
-    #     "filters" : [
-    #         [ "name" , "in" , (
-    #             "Payable Cheque",
-    #             "Receivable Cheque",
-    #         )]
-    #     ]
-    # }
 ]
+
+
+ignore_links_on_delete = ["Rejected Cheque Ledger"]

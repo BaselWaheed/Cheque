@@ -1,0 +1,62 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-12-05 15:24:54.346273",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "cheque",
+  "cheque_amount",
+  "collected_amount",
+  "amount"
+ ],
+ "fields": [
+  {
+   "fieldname": "cheque",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Cheque",
+   "options": "Receivable Cheque",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "cheque.paid_amount",
+   "fieldname": "cheque_amount",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Cheque Amount",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "cheque.collected_amount",
+   "fieldname": "collected_amount",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Collected Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Amount",
+   "reqd": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-05 17:17:58.890551",
+ "modified_by": "Administrator",
+ "module": "Cheque",
+ "name": "Payment Entry Cheques",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

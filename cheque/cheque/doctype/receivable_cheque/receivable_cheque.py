@@ -38,6 +38,7 @@ class ReceivableCheque(Document):
 		
 		if self.workflow_state == "Cheque Collected" :
 			self.make_collect_action(accounts)
+			self.db_set("collected_amount" , self.paid_amount)
 
 		if self.workflow_state == "Cheque Returned" :
 			self.make_return_action(accounts)

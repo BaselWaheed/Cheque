@@ -33,6 +33,8 @@ frappe.ui.form.on("Payment Entry" , {
             frm.trigger("mode_of_payment");
             frm.trigger("set_query_of_bank_account") ;
         }
+        frm.trigger("setup_query_of_rejected_cheques");
+        toggle_paid_amount(frm);
 
     },
 
@@ -79,5 +81,53 @@ frappe.ui.form.on("Payment Entry" , {
 				}
 			};
 		})
-    }
+    },
+
+    setup_query_of_rejected_cheques(frm) {
+        frm.set_query("cheque", "custom_rejected_cheques", () => {
+            return {
+                query: "cheque.cheque.doctype.api.get_uncollected_cheques",
+                filters: {
+                    company: frm.doc.company,
+                    party: frm.doc.party,
+                },
+            };
+        });
+    },
+
+	custom_is_advance(frm) {
+		toggle_paid_amount(frm);
+	},
+
 })
+
+
+frappe.ui.form.on("Payment Entry Cheques", {
+	amount(frm) {
+		set_paid_amount_from_cheques(frm);
+	},
+	custom_rejected_cheques_add(frm) {
+		set_paid_amount_from_cheques(frm);
+	},
+	custom_rejected_cheques_remove(frm) {
+		set_paid_amount_from_cheques(frm);
+	},
+});
+
+
+function set_paid_amount_from_cheques(frm) {
+	const total = (frm.doc.custom_rejected_cheques || []).reduce(
+		(sum, row) => sum + flt(row.amount),
+		0
+	);
+	const rounded = flt(total, precision("paid_amount", frm.doc));
+
+	if (flt(frm.doc.paid_amount) !== rounded) {
+		frm.set_value("paid_amount", rounded);
+	}
+}
+
+
+function toggle_paid_amount(frm) {
+	frm.set_df_property("paid_amount", "read_only", frm.doc.custom_is_advance ? 1 : 0);
+}

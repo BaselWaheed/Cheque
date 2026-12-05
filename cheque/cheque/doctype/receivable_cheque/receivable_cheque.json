@@ -13,6 +13,7 @@
   "reference_no",
   "party_type",
   "paid_amount",
+  "collected_amount",
   "bank_expense_account",
   "payment_entry",
   "column_break_o0633",
@@ -175,16 +176,22 @@
    "fieldtype": "Link",
    "label": "Cash Account",
    "options": "Account"
+  },
+  {
+   "fieldname": "collected_amount",
+   "fieldtype": "Float",
+   "label": "Collected Amount",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-12-23 22:35:06.788517",
+ "modified": "2026-12-05 15:28:07.168724",
  "modified_by": "Administrator",
  "module": "Cheque",
  "name": "Receivable Cheque",
- "naming_rule": "Expression",
+ "naming_rule": "Expression (old style)",
  "owner": "Administrator",
  "permissions": [
   {
@@ -225,6 +232,7 @@
    "write": 1
   }
  ],
+ "row_format": "Dynamic",
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": [],
